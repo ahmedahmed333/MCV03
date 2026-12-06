@@ -1,4 +1,6 @@
 using MCV03.Data;
+using MCV03.Repositories;
+using MCV03.Repositories.contract;
 using Microsoft.EntityFrameworkCore;
 
 namespace MCV03
@@ -12,6 +14,17 @@ namespace MCV03
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+
+
+            builder.Services.AddDbContext<GymDbContext>(options =>
+     options.UseSqlServer(
+    builder.Configuration.GetConnectionString("DefaultConnection")
+     )
+     );
+
+
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -21,11 +34,7 @@ namespace MCV03
                 // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
-            builder.Services.AddDbContext<GymDbContext>(options =>
-    options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection")
-    )
-);
+
 
             app.UseHttpsRedirection();
             app.UseRouting();
